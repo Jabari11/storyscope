@@ -131,16 +131,36 @@ python -m storyscope.6_classification.shap_analysis \
 
 The research tools start with an offline audit of the bundled taxonomy, feature
 vectors, and two binary classifiers. No API keys or LLM calls are required.
+The [research baseline specification](docs/research-baseline.md) documents model
+semantics, paper/repository discrepancies, evaluation limits, and the Phase 1
+implementation sequence.
 
 ```bash
 python -m storyscope.research.audit
 ```
 
-The command prints a summary and writes `outputs/research/artifact_audit.json`.
+The command prints a summary and writes `outputs/research/artifact_audit.json`
+and `artifact_audit.manifest.json`. Each run also preserves its report, manifest,
+execution-source snapshots, and any tracked working-tree patch in
+`outputs/research/runs/<unique-run-id>/`. Failed audits receive run records too.
 Use `--output` to choose another report path. Input paths can be overridden with
 `--taxonomy`, `--corpus`, `--full-model`, and `--narrative-model`; defaults resolve
 relative to this repository, while the output path is relative to your current
 directory. See `--help` for all options.
+
+By default, `--baseline released` verifies the
+[pinned upstream release](storyscope/research/baselines/released_2026_09.json),
+including all four model identities, original code/configuration, and selected
+inputs. Modified inputs or upstream files fail this identity check. Use
+`--baseline custom` for an explicitly separate experiment; structural validation
+still applies. Text baseline hashes allow CRLF/LF differences; run manifests also
+retain exact raw hashes. Six-way inference is a later increment.
+
+Manifests record the baseline and analytical policy, resolved configuration, Git
+revision/dirty state, input fingerprints, installed versions, platform, and
+randomness/seeds. They preserve untracked execution sources and flag source/input
+changes during a run. This audit uses no randomness. The recorded environment is
+an inventory, not the original training environment or a portable lock file.
 
 The audit checks:
 

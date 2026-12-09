@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
@@ -252,18 +253,39 @@ class ArtifactTests(unittest.TestCase):
         report_path = self.root / "cli_report.json"
         args = ["--taxonomy", str(self.paths.taxonomy), "--corpus", str(self.paths.corpus),
                 "--full-model", str(self.paths.full_model), "--narrative-model", str(self.paths.narrative_model),
-                "--output", str(report_path)]
+                "--output", str(report_path), "--baseline", "custom"]
         with redirect_stdout(io.StringIO()):
             self.assertEqual(main(args + ["--expected-features", "6", "--expected-dimensions", "2"]), 0)
             self.assertTrue(json.loads(report_path.read_text())["compatible"])
+            manifest = json.loads(report_path.with_name("cli_report.manifest.json").read_text())
+            self.assertEqual(manifest["baseline"]["id"], "custom")
+            self.assertEqual(manifest["status"], "completed")
             self.assertEqual(main(args), 2)
             self.assertFalse(json.loads(report_path.read_text())["compatible"])
+            self.assertEqual(json.loads(report_path.with_name("cli_report.manifest.json").read_text())["status"], "failed")
+            archived = report_path.parent / "runs" / manifest["run_id"] / "report.json"
+            self.assertTrue(json.loads(archived.read_text())["compatible"])
         with redirect_stdout(io.StringIO()):
             self.assertEqual(main(args + ["--corpus", str(self.root / "absent.parquet")]), 2)
         before = fingerprint(self.paths.taxonomy)
         with self.assertRaises(SystemExit), redirect_stderr(io.StringIO()):
             main(args + ["--output", str(self.paths.taxonomy)])
         self.assertEqual(before, fingerprint(self.paths.taxonomy))
+
+    def test_cli_rejects_mislabeled_released_baseline_and_records_failure(self):
+        path = self.root / "rejected.json"
+        baseline = {"id": "fixture-release", "requested": "released", "status": "mismatch",
+                    "checks": [{"reference": "data/taxonomy.json", "status": "mismatch"}]}
+        with patch("storyscope.research.audit.verify_baseline", return_value=baseline), \
+                patch("storyscope.research.audit.load_artifacts") as loader, \
+                redirect_stdout(io.StringIO()):
+            self.assertEqual(main(["--output", str(path)]), 2)
+        loader.assert_not_called()
+        report = json.loads(path.read_text())
+        manifest = json.loads(path.with_name("rejected.manifest.json").read_text())
+        self.assertIn("Released baseline mismatch", report["error"])
+        self.assertEqual(manifest["status"], "failed")
+        self.assertEqual(manifest["baseline"]["status"], "mismatch")
 
 
 if __name__ == "__main__":

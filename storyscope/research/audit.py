@@ -4,10 +4,9 @@ import argparse
 from collections import Counter
 from importlib.metadata import version
 import json
-import os
 from pathlib import Path
 import platform
-import tempfile
+import sys
 
 import xgboost as xgb
 
@@ -16,6 +15,9 @@ from storyscope.research.artifacts import (
     ArtifactBundle, ArtifactError, ArtifactPaths, SOURCES, fingerprint, load_artifacts,
 )
 from storyscope.research.normalization import STATUSES, normalize_assignment
+from storyscope.research.baseline import verify_baseline
+from storyscope.research.io import write_json as write_report
+from storyscope.research.run_manifest import finish_run, start_run
 
 
 def audit_bundle(bundle: ArtifactBundle, *, expected_features: int = 304,
@@ -76,6 +78,9 @@ def audit_bundle(bundle: ArtifactBundle, *, expected_features: int = 304,
         "normalization": Path(__file__).with_name("normalization.py"),
         "loader": Path(__file__).with_name("artifacts.py"),
         "audit": Path(__file__),
+        "baseline": Path(__file__).with_name("baseline.py"),
+        "run_manifest": Path(__file__).with_name("run_manifest.py"),
+        "output_io": Path(__file__).with_name("io.py"),
     }
     warnings = []
     for status in ("normalized", "missing", "not_applicable", "unrecognized",
@@ -147,23 +152,6 @@ def audit_bundle(bundle: ArtifactBundle, *, expected_features: int = 304,
     }
 
 
-def write_report(path: Path, report: dict) -> None:
-    """Replace a report atomically, allowing strict JSON readers to consume it."""
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = None
-    try:
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
-                                         suffix=".tmp", delete=False) as stream:
-            temporary = Path(stream.name)
-            json.dump(report, stream, indent=2, ensure_ascii=False, allow_nan=False)
-            stream.write("\n")
-        os.replace(temporary, path)
-    finally:
-        if temporary is not None and temporary.exists():
-            temporary.unlink()
-
-
 def main(argv: list[str] | None = None) -> int:
     defaults = ArtifactPaths()
     parser = argparse.ArgumentParser(description="Audit local StoryScope research artifacts; no network calls")
@@ -172,33 +160,61 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--full-model", type=Path, default=defaults.full_model)
     parser.add_argument("--narrative-model", type=Path, default=defaults.narrative_model)
     parser.add_argument("--output", type=Path, default=Path("outputs/research/artifact_audit.json"))
+    parser.add_argument("--baseline", choices=("released", "custom"), default="released",
+                        help="released: verify pinned upstream identity; custom: explicitly separate inputs/code")
     parser.add_argument("--expected-features", type=int, default=304)
     parser.add_argument("--expected-dimensions", type=int, default=10)
     args = parser.parse_args(argv)
     paths = ArtifactPaths(args.taxonomy, args.corpus, args.full_model, args.narrative_model)
     protected = {Path(path).resolve() for path in vars(paths).values()}
-    protected.update(path.resolve() for path in Path(__file__).parent.glob("*.py"))
-    protected.add(Path(__file__).resolve().parents[1] / "utils/feature_encoder.py")
-    if args.output.resolve() in protected:
+    code_root = Path(__file__).resolve().parents[1]
+    outputs = (args.output.resolve(), args.output.with_name(f"{args.output.stem}.manifest.json").resolve())
+    if any(path in protected or path.is_relative_to(code_root)
+           or path.is_relative_to(code_root.parent / "data")
+           or path == code_root.parent / "requirements.txt" for path in outputs):
         parser.error("--output must not overwrite an input artifact or audit/encoder source")
     if args.expected_features < 1 or args.expected_dimensions < 1:
         parser.error("expected feature and dimension counts must be positive")
+    inputs = {"taxonomy": args.taxonomy, "corpus": args.corpus,
+              "binary_full": args.full_model, "binary_narrative": args.narrative_model}
+    configuration = {
+        "inputs": {name: str(path.resolve()) for name, path in inputs.items()},
+        "output": str(args.output.resolve()), "baseline": args.baseline,
+        "expected_features": args.expected_features, "expected_dimensions": args.expected_dimensions,
+        "encoding_mode": "multi_hot", "normalization_policy_version": 1,
+    }
+    context = start_run("artifact_audit", configuration,
+                        invocation=["python", "-m", "storyscope.research.audit", *(sys.argv[1:] if argv is None else argv)])
+    baseline = {"id": None, "requested": args.baseline, "status": "unavailable"}
     try:
+        baseline = verify_baseline(paths, choice=args.baseline)
+        if baseline["status"] == "mismatch":
+            failures = sorted({check["reference"] for check in baseline["checks"] if check["status"] != "matched"})
+            raise ArtifactError("Released baseline mismatch: " + ", ".join(failures)
+                                + ". Use --baseline custom for a separate experiment.")
         bundle = load_artifacts(paths)
         report = audit_bundle(bundle, expected_features=args.expected_features,
                               expected_dimensions=args.expected_dimensions)
     except (ArtifactError, OSError, ValueError, xgb.core.XGBoostError) as error:
         report = {"schema_version": 1, "compatible": False, "error": str(error)}
-        write_report(args.output, report)
-        print(f"Artifact audit failed: {error}\nReport: {args.output.resolve()}")
+    report.update(run_id=context.run_id, baseline=baseline)
+    run = finish_run(context, report, args.output, baseline=baseline, inputs=inputs, policy={
+        "id": "artifact-audit-v1", "normalization": report.get("normalization_policy"),
+        "inference": "not_run", "evaluation": "not_run", "assignment_accuracy": "not_assessed",
+        "projection": "not_run", "extraction": "not_run",
+    })
+    if not report["compatible"]:
+        print(f"Artifact audit failed: {report['error']}\nReport: {args.output.resolve()}\nManifest: {run['manifest_path']}")
         return 2
-    write_report(args.output, report)
     print(f"Compatible: {report['taxonomy']['feature_count']} features, "
           f"{report['taxonomy']['dimension_count']} dimensions, {report['corpus']['row_count']:,} vectors")
     for variant, model in report["models"].items():
         print(f"  {variant}: {model['feature_count']} features -> {model['encoded_column_count']} encoded columns")
     print("Cell statuses: " + ", ".join(f"{key}={value:,}" for key, value in report["corpus"]["status_counts"].items()))
     print(f"Report: {args.output.resolve()}")
+    print(f"Baseline: {baseline['id']} ({baseline['status']})\nManifest: {run['manifest_path']}")
+    if run["manifest"]["reproduction_status"] != "recorded":
+        print("Run warning: inputs or execution sources changed during this run; inspect the manifest.")
     return 0
 
 

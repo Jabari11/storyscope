@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "id": "storyscope-released-2026-09-28",
+  "upstream_repository": "https://github.com/jenna-russell/storyscope",
+  "upstream_revision": "b82d93534ab25dbf20dfe902c21e77d0b0602ca1",
+  "model_retraining_revision": "070f5cf119ef7e8deaee8af67eaaf673d2af5e94",
+  "description": "Released repository after upstream model/taxonomy compatibility fix; distinct from paper experiments.",
+  "reference_files": {
+    "config/models.yaml": {
+      "hash_mode": "lf",
+      "sha256": "f89a2f70db7dbd82b46febc1e63a05a5c0dee5f8ceb8770de20591030f7e4232",
+      "git_blob": "b6c94a5639dc424e5c985205f68644983930129b"
+    },
+    "data/models/binary_full.json": {
+      "hash_mode": "lf",
+      "sha256": "869e6e4468c2607bad8f63c86a8a73d21dc04f4af1166c482ee566c9b24a9a47",
+      "git_blob": "18e0733dcfc54c6da4c6955a65b1fd9c910b6822"
+    },
+    "data/models/binary_narrative.json": {
+      "hash_mode": "lf",
+      "sha256": "04f5ac190c90cc4636aa158d356cd182d78f5e30110a3c80d9fd5e86114312ce",
+      "git_blob": "b7463e099ddfa5a6fcc68ca73749b08af18c6ced"
+    },
+    "data/models/multiclass_full.json": {
+      "hash_mode": "lf",
+      "sha256": "111859e97c68b3febcdc150fb086648590dfdd8749c663f1d2c7dc1ef8a8b087",
+      "git_blob": "8941ca7569e8978dfc0a2dfdd5ac8b52f86fb136"
+    },
+    "data/models/multiclass_narrative.json": {
+      "hash_mode": "lf",
+      "sha256": "82ab11ded56162caf81fe47a9846b1dfcf09a4caf939380a17dc8646df0aa9b0",
+      "git_blob": "8fa1679ca1f6da2f4904e945a4a2280224d881a4"
+    },
+    "data/stories_dev.parquet": {
+      "hash_mode": "raw",
+      "sha256": "cfe0002a261cff4f6215353257bb06e18dbf98917d973888a0156b862cfc77a0",
+      "git_blob": "08a3246c81ee0cb8e6ee5d2a7e6dbd5792ee5e0e"
+    },
+    "data/storyscope_features.parquet": {
+      "hash_mode": "raw",
+      "sha256": "ad633a08deb0406d97b92aa4905f29a63bf925d3daceecce6c1b04c47ae2f293",
+      "git_blob": "5ecf57083f062ea88736e7f83ac1fc934de0995a"
+    },
+    "data/taxonomy.json": {
+      "hash_mode": "lf",
+      "sha256": "e7302f37e437928a16149e0c4bba2432d7f148cf65bf5d16772ac65e97265d5e",
+      "git_blob": "b5f075bf50f1345941007a303276c3a41024636a"
+    },
+    "requirements.txt": {
+      "hash_mode": "lf",
+      "sha256": "0aca9bebb4bdd66be9e49a9b63e9f86dfedf57dab995ad121b2eefe91409126b",
+      "git_blob": "5ac7ca8a4bdf84f26b7a5b8ba7b61f621e2e735c"
+    },
+    "scripts/run_pipeline.sh": {
+      "hash_mode": "lf",
+      "sha256": "213554d0e8e5cdb144baad3edb094e9f4533de720a5f4befc8e96c3369e17419",
+      "git_blob": "bca384ee51ef62fb6cddf8961f5cdfaa6d53d634"
+    },
+    "storyscope/1_story_generation/__init__.py": {
+      "hash_mode": "lf",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "storyscope/1_story_generation/generate_stories.py": {
+      "hash_mode": "lf",
+      "sha256": "7737bdad7e2313aa467aa431268a993f844256061e5d3c0d87fa191e6ed65468",
+      "git_blob": "322e559f30c55f36cbd4a46503bbb28d948b4522"
+    },
+    "storyscope/2_template_extraction/__init__.py": {
+      "hash_mode": "lf",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "storyscope/2_template_extraction/extract_templates.py": {
+      "hash_mode": "lf",
+      "sha256": "55e28d0d262d7ba214d4c26e63834ccfb421365091d4b7be58c703e00940e801",
+      "git_blob": "64f54d25156fae3c7fc81c3acb6ee41f79e508c6"
+    },
+    "storyscope/3_cross_source_comparison/__init__.py": {
+      "hash_mode": "lf",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "storyscope/3_cross_source_comparison/compare_sources.py": {
+      "hash_mode": "lf",
+      "sha256": "3718289ebadfb622c6d21a5bbf2471dba99fb877d83e5a7ae3a304a9da6d987f",
+      "git_blob": "52523279dbff9e9d3232e5e62ec4067c3d65eeb6"
+    },
+    "storyscope/4_feature_discovery/__init__.py": {
+      "hash_mode": "lf",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "storyscope/4_feature_discovery/build_taxonomy.py": {
+      "hash_mode": "lf",
+      "sha256": "7506d46321e6a4ee809859ab3a04047b4a78b750090e2201a74cc1d829dfab0c",
+      "git_blob": "722b219d044183b639992488987b0b09656c7cad"
+    },
+    "storyscope/4_feature_discovery/cluster_features.py": {
+      "hash_mode": "lf",
+      "sha256": "5052c75cb4282c1de245fc16cfbab294fe04ff056ff7df173ef9248f6619ba7b",
+      "git_blob": "c9638690b89952d86ae2487fb97ac15477f4f1b1"
+    },
+    "storyscope/4_feature_discovery/discover_features.py": {
+      "hash_mode": "lf",
+      "sha256": "f1bf66692ade3943257123e226c041d98cc193195a1203851940399e431286b3",
+      "git_blob": "b7fad153dd00b9e02cd1ea42dfd6a0002e83a98b"
+    },
+    "storyscope/5_feature_application/__init__.py": {
+      "hash_mode": "lf",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "storyscope/5_feature_application/apply_features.py": {
+      "hash_mode": "lf",
+      "sha256": "fea00be7a2f8d1f683746cf0aa4362c176e3a3d83ab4af8eb28027100c653d53",
+      "git_blob": "4db4dc20c16475071c8275afb902a6c7475b6a7a"
+    },
+    "storyscope/6_classification/__init__.py": {
+      "hash_mode": "lf",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "storyscope/6_classification/shap_analysis.py": {
+      "hash_mode": "lf",
+      "sha256": "3e0c4bb7aeba999433574eb4f6447c69427672345253af01c767d2fe4aa4b82c",
+      "git_blob": "a21e5de940821c9286efa86247ae384a4a86bd4a"
+    },
+    "storyscope/6_classification/train_classifier.py": {
+      "hash_mode": "lf",
+      "sha256": "e2cb304e2e110d0cacbc8437eb95d212762a07c4ef9ef73741bc28af4fe8e5d0",
+      "git_blob": "e684cb8130ef41e43b8236dfdcfe01e957d5a954"
+    },
+    "storyscope/__init__.py": {
+      "hash_mode": "lf",
+      "sha256": "941b0d0edfdbe005c62f0b264d2b456d74a8bca766612aeea5fbd21e800cc547",
+      "git_blob": "d8730cfce6204b8945886f1c6586c9e776125977"
+    },
+    "storyscope/prompts/aspect_agents.md": {
+      "hash_mode": "lf",
+      "sha256": "93f422987d6b666c2b70439cd920277c8f516f2fe5466f791991fb2f196abb49",
+      "git_blob": "cec1e69b1c57d3d85b9f91ebf15491e16c2d79ff"
+    },
+    "storyscope/prompts/aspect_events.md": {
+      "hash_mode": "lf",
+      "sha256": "d5f3d735ae6ca868511a2d669c2fb1f05d5d1d5614675bf624873ec538825bca",
+      "git_blob": "7faee36834c3010b888f60b258bd3e6b3bcd65c4"
+    },
+    "storyscope/prompts/aspect_perspective.md": {
+      "hash_mode": "lf",
+      "sha256": "d092768c8f706ba1e5a33bf292a4195956dda98929ddec80aa31c389de58f052",
+      "git_blob": "278c4a859853aa1f1102d5ed72a07bd9264bb73c"
+    },
+    "storyscope/prompts/aspect_plot.md": {
+      "hash_mode": "lf",
+      "sha256": "fb56c0d5270b67258ca7c19ca251d6def09709dd75c504af9cc9b501afe88c6b",
+      "git_blob": "fff2e1f6406ccc47d9d5d7c91f25bf26e97de821"
+    },
+    "storyscope/prompts/aspect_revelation.md": {
+      "hash_mode": "lf",
+      "sha256": "780ec9edd2cbc415cb665298461b59d865aeb8af7eeffa617179cf8ea0a42a48",
+      "git_blob": "f44ddaf421bc50dab482c4e1be08e7b454f684f3"
+    },
+    "storyscope/prompts/aspect_setting.md": {
+      "hash_mode": "lf",
+      "sha256": "7253a962fe0b4145414ddab0f24bd939033944036a76200548c152387887c37c",
+      "git_blob": "184ee9195c6f94cb576af2ca7c9bc9488be7001c"
+    },
+    "storyscope/prompts/aspect_situatedness.md": {
+      "hash_mode": "lf",
+      "sha256": "a1dc4d1f532d62d311a19ad1a0407d52a541b0f60d728ea214f0328637d89668",
+      "git_blob": "1a46fb3f49a9b2c6885d3f9511165776a8e776aa"
+    },
+    "storyscope/prompts/aspect_social_networks.md": {
+      "hash_mode": "lf",
+      "sha256": "f453bf749a074ac7bca67ad314b94b73e16b6958fd0ba1496778dfcc3222dfe8",
+      "git_blob": "c6c8ebca83ff02d7fd6b82bb3ac4c1b074166e19"
+    },
+    "storyscope/prompts/aspect_style.md": {
+      "hash_mode": "lf",
+      "sha256": "a577cdf64e32c54a6f64adee1fd6208006e8b34fd787c0fb87aa318270780887",
+      "git_blob": "f162e72847c5a3d96e764307d4d961d63dff59f2"
+    },
+    "storyscope/prompts/aspect_temporal_structure.md": {
+      "hash_mode": "lf",
+      "sha256": "db02c3d874396d7ea0d56e34934e53bb2e31a97fdd2c947fffffb1435b6b1749",
+      "git_blob": "92b94d8577740239f308819fc2951fef417fd4fe"
+    },
+    "storyscope/prompts/cross_source_comparison.md": {
+      "hash_mode": "lf",
+      "sha256": "93f14b095f591e30f6d7ca9d6a29b0baffba8b5cf4d50b8615f73e6078574343",
+      "git_blob": "06340d536791e267ccd07ed091354f6f9b6e9934"
+    },
+    "storyscope/prompts/feature_application.md": {
+      "hash_mode": "lf",
+      "sha256": "accaba76fd83f8da8c056aabba6f2f3a5f332c4956e992184fc9376f57da1dd0",
+      "git_blob": "694c142b8fa5a7fc65866c0a5651777ba7ce276a"
+    },
+    "storyscope/prompts/template_extraction.md": {
+      "hash_mode": "lf",
+      "sha256": "23734568e99892ac7a0c420af1d0af7a5159d2b5c804fba5f86be1fd1328458d",
+      "git_blob": "f9f891ec284ba417deb54c2ab41aac110fe79d55"
+    },
+    "storyscope/providers/__init__.py": {
+      "hash_mode": "lf",
+      "sha256": "ab337a5ff606426af26766d9513acab0683bd0bd998a7d8f98e34036edc3e409",
+      "git_blob": "83a3c4f4aea2921311788b374b206b79296c81f9"
+    },
+    "storyscope/providers/anthropic_provider.py": {
+      "hash_mode": "lf",
+      "sha256": "90faa9c1ebdf29238cfd4ecd01f95281286dde95d729edad9a5a47f8260b2247",
+      "git_blob": "8735161b67daa1d6c930baf4193f087562da0ed5"
+    },
+    "storyscope/providers/base.py": {
+      "hash_mode": "lf",
+      "sha256": "a25a6c6a278eb4fa6c43560f8cb332278f065e7f0c8544b2fde466d4ceb5ddbb",
+      "git_blob": "497671be0fc982de66d1c667ba9fc39429699ad8"
+    },
+    "storyscope/providers/huggingface_provider.py": {
+      "hash_mode": "lf",
+      "sha256": "1443369fe643c260019b99fd1079ed4f2eab6c69aac7611c10d617e5a1948982",
+      "git_blob": "64f2430345c89b013a0bb009e3f0f172390f4829"
+    },
+    "storyscope/providers/openai_provider.py": {
+      "hash_mode": "lf",
+      "sha256": "382df58dc2a04ffc9e7a87a1ca7b1c8b1423fe91ee87424503c1f3fd5af541a9",
+      "git_blob": "9925ed2d9bf92ec5c5aa21511ca2b15e54abedfe"
+    },
+    "storyscope/providers/vertex_provider.py": {
+      "hash_mode": "lf",
+      "sha256": "1f3a2077132208547d94822ecf32ac60301b1e1b53c1724d4c0f498526cdee4b",
+      "git_blob": "c02e6e640b30e15e435674e78fe3d1317b49f31c"
+    },
+    "storyscope/utils/__init__.py": {
+      "hash_mode": "lf",
+      "sha256": "8d765a29cea5b11aaa645d12b7ee854e488bc3f872205c2d3c7fad0da114816c",
+      "git_blob": "a7f917495a2369dbacf698d25ec11c7ffbc83177"
+    },
+    "storyscope/utils/feature_encoder.py": {
+      "hash_mode": "lf",
+      "sha256": "c8f5af7cbf4efc5dfd6ef9de3fb51fbdb3b9c20733a159093d4bd36cfb547261",
+      "git_blob": "6417746e7aacc21a9f7e423365904bd3b7f119b8"
+    },
+    "storyscope/utils/io.py": {
+      "hash_mode": "lf",
+      "sha256": "7576f143a6101ca35b0ac7d5ad6645d8d375f8dbedf59b758dcd706f8a105a8d",
+      "git_blob": "6f602a7849687b03392b53bcf5d1fc2dbc875a19"
+    }
+  },
+  "taxonomy": {
+    "features": 304,
+    "dimensions": 10
+  },
+  "models": {
+    "binary_full": {
+      "features": 304,
+      "encoded_columns": 462,
+      "objective": "binary:logistic"
+    },
+    "binary_narrative": {
+      "features": 265,
+      "encoded_columns": 410,
+      "objective": "binary:logistic"
+    },
+    "multiclass_full": {
+      "features": 304,
+      "encoded_columns": 462,
+      "objective": "multi:softmax"
+    },
+    "multiclass_narrative": {
+      "features": 265,
+      "encoded_columns": 410,
+      "objective": "multi:softmax"
+    }
+  },
+  "declared_class_labels": {
+    "binary": {
+      "0": "AI",
+      "1": "human"
+    },
+    "multiclass": {
+      "0": "claude",
+      "1": "deepseek",
+      "2": "gemini",
+      "3": "gpt",
+      "4": "human",
+      "5": "kimi"
+    }
+  },
+  "encoding": {
+    "mode": "multi_hot",
+    "single_valued": "zero-based index into ordered taxonomy values",
+    "multi_select": "one column per allowed selection",
+    "not_applicable_scalar": -1,
+    "not_applicable_multi_select": "all zero",
+    "missing_or_unmatched_scalar": "NaN",
+    "unmatched_multi_select": "unmatched selections dropped; all zero if no selection matched"
+  },
+  "training_membership": "Unverified: no saved membership manifest accompanies these model weights.",
+  "extraction_configuration_provenance": "Current repository defaults are pinned; their use for the released feature table is not independently established.",
+  "paper_reference": "https://arxiv.org/html/2604.03136v1",
+  "paper_comparison": {
+    "narrative_features": 257,
+    "full_encoded_columns": 1108,
+    "narrative_encoded_columns": 958,
+    "categorical_encoding": "one-hot",
+    "evaluation": "published train/validation/test partitions; differs from released trainer first GroupKFold split"
+  }
+}
