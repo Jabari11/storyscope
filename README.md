@@ -127,6 +127,71 @@ python -m storyscope.6_classification.shap_analysis \
     --output-dir outputs/shap --task both --bootstrap 50
 ```
 
+## Local Research Artifact Audit
+
+The research tools start with an offline audit of the bundled taxonomy, feature
+vectors, and two binary classifiers. No API keys or LLM calls are required.
+
+```bash
+python -m storyscope.research.audit
+```
+
+The command prints a summary and writes `outputs/research/artifact_audit.json`.
+Use `--output` to choose another report path. Input paths can be overridden with
+`--taxonomy`, `--corpus`, `--full-model`, and `--narrative-model`; defaults resolve
+relative to this repository, while the output path is relative to your current
+directory. See `--help` for all options.
+
+The audit checks:
+
+- 304 unique features across 10 dimensions, with consistent taxonomy metadata.
+- Corpus columns, source labels, and unique `(prompt_id, source)` row identities.
+- Exact encoded column names and order for the Full (462 columns) and Narrative
+  (410 columns) binary models, using the existing encoder in `multi_hot` mode.
+- Feature values across every corpus row, distinguishing exact allowed values,
+  heuristic matches, missing cells, `n/a`, unrecognized answers, partially
+  recognized multi-select answers, and malformed answers.
+
+The JSON report includes SHA-256 fingerprints for the input artifacts and audit/
+encoder code, runtime versions, complete feature definitions with dimension and
+aspect context, source counts, and per-feature value catalogs. Each catalog entry
+retains the original raw answer, canonical answer, status, issues, and occurrence
+count. The complete census makes the report larger than the terminal summary.
+
+`compatible: true` means the artifact structures and model input schemas agree.
+Data-quality findings remain visible as warnings; they do not make the artifacts
+structurally incompatible. The `valid` cell status means an allowed value, **not**
+a text-supported assignment. No story text is evaluated, and assignment validity
+is explicitly unassessed. The human/AI label mapping follows the repository's
+training code; it is not independently recorded in the model weights.
+
+The audit preserves the original vectors and does not modify the classifier
+encoder. In particular, it exposes the encoder's heuristic matching and unknown
+multi-select answers that could otherwise become all-zero selections. `n/a`
+records an observed marker without claiming its applicability was verified.
+
+The loader is also available as a Python API:
+
+```python
+from storyscope.research.artifacts import load_artifacts
+
+bundle = load_artifacts()
+raw_vectors = bundle.raw_vectors
+assignment = bundle.assignments_for_row(0)["SIT_MET_303"]
+print(assignment.to_dict())  # raw, canonical, status, unrecognized, issues
+```
+
+Exit status is `0` for a compatible audit (including data-quality warnings) and
+`2` for invalid inputs; failures also produce a JSON error report. Reports are
+written atomically. Scores, prediction explanations, and text extraction are
+reserved for subsequent research slices.
+
+Run the offline fixture tests with:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 ## Feature Taxonomy
 
 The taxonomy covers 304 features across 10 NarraBench dimensions:
