@@ -136,7 +136,7 @@ def start_run(operation: str, configuration: dict, *, invocation: list[str] | No
 
 
 def finish_run(context: RunContext, report: dict, output: Path, *, baseline: dict,
-               inputs: dict[str, Path], policy: dict[str, Any]) -> dict:
+               inputs: dict[str, Path], policy: dict[str, Any], attachments: dict[str, bytes] | None = None) -> dict:
     """Preserve a run, then refresh the requested report and manifest copies.
 
     Run directories are exclusively created and never reused. Their manifest is
@@ -148,6 +148,15 @@ def finish_run(context: RunContext, report: dict, output: Path, *, baseline: dic
     archive.mkdir(parents=True, exist_ok=False)
     archived_report = archive / "report.json"
     write_json(archived_report, report)
+    attachment_records = {}
+    for name, content in (attachments or {}).items():
+        destination = archive / "attachments" / name
+        if not destination.resolve().is_relative_to((archive / "attachments").resolve()):
+            raise ValueError("Attachment path escapes the run directory")
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(content)
+        attachment_records[name] = {"snapshot": destination.relative_to(archive).as_posix(),
+                                    "size_bytes": len(content), "sha256": _sha(content)}
     source_files = {}
     for name, content in context.sources.items():
         destination = archive / "sources" / name
@@ -189,6 +198,7 @@ def finish_run(context: RunContext, report: dict, output: Path, *, baseline: dic
         "inputs_changed_after_loading": input_changes,
         "reproduction_status": "unstable_inputs_or_sources" if changed or input_changes else "recorded",
         "working_tree_patch": patch_record,
+        "attachments": attachment_records,
         "output": {"report": {"snapshot": archived_report.name,
                                **{key: value for key, value in fingerprint(archived_report).items()
                                   if key != "path"}},

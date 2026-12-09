@@ -212,6 +212,32 @@ Run the offline fixture tests with:
 python -m unittest discover -s tests -v
 ```
 
+## Reference Corpus Statistical Analysis (Phase 1B)
+
+Phase 1B adds source-specific data-quality diagnostics, conservative statistical
+decoding, distributions and effect sizes for all five feature types, prompt-aware
+confidence intervals and multiple-comparison correction, matched-premise
+comparisons, arbitrary feature filters, and source-specific length filtering.
+It preserves original classifier encoding and weights.
+
+```bash
+python -m storyscope.research.statistics quality --resamples 199
+python -m storyscope.research.statistics compare --resamples 199
+python -m storyscope.research.statistics matched --resamples 199
+python -m storyscope.research.statistics emotion-study --resamples 399
+python -m storyscope.research.statistics lengths-dev
+```
+
+Commands produce machine-readable JSON, concise Markdown, applicable CSV exports,
+and preserved run manifests with seeds and hashed attachments. Statistical
+normalization is separate from baseline model encoding. Unknown and partially
+recognized answers remain explicit; nominal labels are never treated as ordered
+numerical measurements. These commands do not call LLM APIs, retrain classifiers,
+or implement LDA.
+
+See [statistical methods and CLI/API usage](docs/reference-statistics.md) and the
+[POV/emotional-expression research findings](docs/pov-emotion-findings.md).
+
 ## Feature Taxonomy
 
 The taxonomy covers 304 features across 10 NarraBench dimensions:

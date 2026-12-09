@@ -256,13 +256,13 @@ No automatic environment restoration or source-patch application is implemented.
 |---|---|---|
 | Artifact audit | Implemented | Taxonomy/corpus/schema census, raw/canonical answer preservation, fixture tests |
 | Baseline specification and manifests | Implemented | Pinned release identity, isolated custom mode, preserved successful/failed run records |
-| Reference querying/decoding and metadata | Next | Stable row IDs, typed values, explicit normalization policies, cardinality-checked metadata joins, all-four-model loading |
+| Reference querying/decoding and metadata | Statistics implemented in Phase 1B | Typed values, explicit normalization policies, source-specific development lengths; full metadata and all-four-model loading remain planned |
 | Supplied-model inference and evaluation | Planned | Batch/single parity, class directions, membership-qualified metrics and calibration diagnostics |
-| Statistical summaries | Planned | Human/pooled-AI/per-source distributions, effect sizes, prompt-grouped confidence intervals, declared ranking metrics |
-| Conditional comparisons | Planned | Saved genre/POV/interiority/length cohorts, exclusion counts, sparse-group and overlap checks |
+| Statistical summaries | Implemented in Phase 1B | Human/pooled-AI/per-source distributions, effect sizes, prompt-grouped confidence intervals, declared ranking metrics |
+| Conditional comparisons | Implemented in Phase 1B | Saved genre/POV/interiority/length cohorts, exclusion counts, sparse-group and overlap checks |
 | Redundancy | Planned | Type-appropriate feature associations, including within-source results; no automatic model-input removal |
 | Fixed-model explanations | Planned | Signed local and cohort-defined global SHAP, column-to-feature aggregation, verified units/additivity |
-| Embodied-emotion study | Planned | Prespecified adjusted and unadjusted contrasts, source-specific length coverage, sensitivity analyses and readable report |
+| Embodied-emotion study | Implemented in Phase 1B | Prespecified raw, matched, and context-standardized contrasts; full length adjustment remains unavailable |
 
 For the first study, keep dominant emotional mode (`AGENT_EMO_009`) separate from
 the co-occurring channels in `AGENT_EMO_002` and `AGENT_EMO_012`, and explicit
