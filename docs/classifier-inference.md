@@ -227,8 +227,9 @@ Obtain an artifact-bound original training-membership manifest, or equivalent
 evidence about the saved weights and training environment, before claiming
 held-out validation. This remains unresolved; no model is retrained to conceal it.
 
-Then add fixed-model SHAP over the same encoded matrices and hashes. Verify
-binary log-odds additivity and six-way class-logit additivity, separate the two
-model families, preserve class direction, and aggregate expanded columns by the
-structural taxonomy mapping. Explain missing-input effects separately from
-narrative choices. Global importance must name its cohort and aggregation policy.
+The separate [fixed-model SHAP tools](fixed-model-shap.md) now explain these same
+encoded inputs and weights. They check binary log-odds, all six class logits and
+pairwise human/source contrasts; aggregate signed columns to taxonomy features;
+and annotate input-review states without treating them as assignment accuracy.
+Global importance names its cohort and aggregation policy. Correlation/redundancy
+analysis and global-importance uncertainty remain subsequent research work.

@@ -108,6 +108,9 @@ class FixedClassifier:
             raise ArtifactError("Native categorical models do not match the released numeric encoder")
         self.columns = tuple(taxonomy.encoded_columns(self.variant))
         self.feature_ids = tuple(get_taxonomy_feature_ids(taxonomy.dimensions, self.variant))
+        self.column_feature_ids = tuple(fid for fid in self.feature_ids for _ in range(
+            len(taxonomy.features[fid].definition["values"])
+            if taxonomy.features[fid].definition["type"] == "multi_select" else 1))
         if len(set(self.columns)) != len(self.columns):
             raise ArtifactError("Taxonomy produces duplicate encoded columns")
         if tuple(self.booster.feature_names or []) != self.columns or self.booster.num_features() != len(self.columns):

@@ -104,3 +104,6 @@ features. Local contributions and cohort-defined global importance must remain
 separate from prevalence and assignment validity. Resolving held-out performance
 requires provenance evidence for the supplied weights. See
 [the implementation and metric conventions](classifier-inference.md).
+
+Follow-up: [fixed-model SHAP is now implemented](fixed-model-shap-findings.md).
+The held-out provenance limitation above remains unresolved.

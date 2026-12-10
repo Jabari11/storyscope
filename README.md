@@ -258,7 +258,20 @@ metrics. No training, threshold tuning, or calibration fitting is performed.
 
 See [inference/API and validation conventions](docs/classifier-inference.md) and
 the [reference-corpus validation findings](docs/classifier-validation-findings.md).
-SHAP explanations are the next increment.
+Fixed-model SHAP explanations are available separately:
+
+```bash
+python -m storyscope.research.explain
+```
+
+This explains a reproducible sample of 100 prompt groups using the supplied
+weights, exports signed local drivers and source-specific global importance, and
+checks additivity for every native class. Six-way human/source contrasts retain
+explicit log-odds units; input-review annotations remain separate from assignment
+accuracy. See [fixed-model SHAP methods and outputs](docs/fixed-model-shap.md).
+The [validation and initial findings](docs/fixed-model-shap-findings.md) record
+the reproduced sample analysis and explain how local contributions differ from
+the full prediction.
 
 ## Feature Taxonomy
 
