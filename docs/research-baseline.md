@@ -36,8 +36,9 @@ SHA-256 hashes, including raw source snapshots. Baseline matching therefore
 allows text line-ending differences without losing their exact byte provenance.
 
 Pinning all four model files checks identity. The current artifact audit loads
-and checks the input schemas of only the **two binary models**. Loading,
-inference, and evaluation of the six-way models remain a later increment.
+and checks the input schemas of only the **two binary models**. The separate
+[classifier inference tools](classifier-inference.md) now load, validate, and score
+all four models. Neither tool establishes their training/test membership.
 
 ## Taxonomy and actual model inputs
 
@@ -256,8 +257,8 @@ No automatic environment restoration or source-patch application is implemented.
 |---|---|---|
 | Artifact audit | Implemented | Taxonomy/corpus/schema census, raw/canonical answer preservation, fixture tests |
 | Baseline specification and manifests | Implemented | Pinned release identity, isolated custom mode, preserved successful/failed run records |
-| Reference querying/decoding and metadata | Statistics implemented in Phase 1B | Typed values, explicit normalization policies, source-specific development lengths; full metadata and all-four-model loading remain planned |
-| Supplied-model inference and evaluation | Planned | Batch/single parity, class directions, membership-qualified metrics and calibration diagnostics |
+| Reference querying/decoding and metadata | Implemented with partial metadata | Typed values, explicit normalization policies, source-specific development lengths, all-four-model loading; full metadata remains planned |
+| Supplied-model inference and evaluation | Implemented; held-out provenance unresolved | Batch/single parity, native class directions, candidate-only membership reconstruction, descriptive metrics and calibration diagnostics |
 | Statistical summaries | Implemented in Phase 1B | Human/pooled-AI/per-source distributions, effect sizes, prompt-grouped confidence intervals, declared ranking metrics |
 | Conditional comparisons | Implemented in Phase 1B | Saved genre/POV/interiority/length cohorts, exclusion counts, sparse-group and overlap checks |
 | Redundancy | Planned | Type-appropriate feature associations, including within-source results; no automatic model-input removal |

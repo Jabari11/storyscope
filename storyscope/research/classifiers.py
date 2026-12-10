@@ -122,23 +122,35 @@ class FixedClassifier:
             raise ArtifactError("Encoded model input variant, column names, or order mismatch")
         if encoded.values.ndim != 2 or encoded.values.shape[1] != len(self.columns):
             raise ArtifactError("Encoded matrix shape mismatch")
-        margins = []
+        margins, native_outputs = [], []
         for start in range(0, len(encoded.values), batch_size):
             matrix = xgb.DMatrix(encoded.values[start:start+batch_size], feature_names=list(self.columns), missing=np.nan)
             margin = self.booster.predict(matrix, output_margin=True, validate_features=True)
             margins.append(margin[:, None] if margin.ndim == 1 else margin)
+            native_outputs.append(self.booster.predict(matrix, validate_features=True))
         width = 1 if self.task == "binary" else len(self.classes)
         margin = np.concatenate(margins) if margins else np.empty((0, width), dtype=np.float32)
         if margin.shape != (len(encoded.values), width) or not np.isfinite(margin).all():
             raise ArtifactError("Model returned an invalid margin matrix")
+        native = np.concatenate(native_outputs) if native_outputs else np.empty(0,dtype=np.float32)
+        if native.shape != (len(encoded.values),) or not np.isfinite(native).all():
+            raise ArtifactError("Model returned invalid native predictions")
         if self.task == "binary":
-            human = expit(margin[:, 0])
+            human = native
+            if not np.allclose(human,expit(margin[:,0]),atol=2e-6,rtol=2e-6):
+                raise ArtifactError("Native binary scores do not match logistic margins")
             probabilities = np.column_stack([1-human, human])
+            indices = class_indices(probabilities,self.task)
         else:
             probabilities = softmax(margin, axis=1)
+            indices = native.astype(int)
+            # Softmax float32 rounding can hide a near tie. Preserve the native
+            # class decision, whose argmax is taken over logits, not rounded scores.
+            if not np.array_equal(indices,np.argmax(margin,axis=1)):
+                raise ArtifactError("Native multiclass decisions do not match class-logit argmax")
         if not np.isfinite(probabilities).all() or not np.allclose(probabilities.sum(axis=1), 1, atol=2e-6):
             raise ArtifactError("Model returned invalid class scores")
-        return Predictions(probabilities, margin, class_indices(probabilities, self.task))
+        return Predictions(probabilities, margin, indices)
 
     def predict_raw(self, raw: pd.DataFrame, taxonomy: Taxonomy, batch_size=4096) -> Predictions:
         return self.predict_encoded(encode_raw_vectors(raw, taxonomy, self.variant), batch_size)

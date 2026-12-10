@@ -154,7 +154,8 @@ including all four model identities, original code/configuration, and selected
 inputs. Modified inputs or upstream files fail this identity check. Use
 `--baseline custom` for an explicitly separate experiment; structural validation
 still applies. Text baseline hashes allow CRLF/LF differences; run manifests also
-retain exact raw hashes. Six-way inference is a later increment.
+retain exact raw hashes. The separate classifier commands below support all four
+binary and six-way models.
 
 Manifests record the baseline and analytical policy, resolved configuration, Git
 revision/dirty state, input fingerprints, installed versions, platform, and
@@ -203,8 +204,8 @@ print(assignment.to_dict())  # raw, canonical, status, unrecognized, issues
 
 Exit status is `0` for a compatible audit (including data-quality warnings) and
 `2` for invalid inputs; failures also produce a JSON error report. Reports are
-written atomically. Scores, prediction explanations, and text extraction are
-reserved for subsequent research slices.
+written atomically. The classifier commands below now provide scores; prediction
+explanations and text extraction remain subsequent research slices.
 
 Run the offline fixture tests with:
 
@@ -237,6 +238,27 @@ or implement LDA.
 
 See [statistical methods and CLI/API usage](docs/reference-statistics.md) and the
 [POV/emotional-expression research findings](docs/pov-emotion-findings.md).
+
+## Fixed Classifier Inference and Evaluation
+
+Use the unchanged StoryScope encoder and all four supplied weight files:
+
+```bash
+python -m storyscope.research.classification predict
+python -m storyscope.research.classification evaluate --resamples 199
+```
+
+These commands export per-story model scores, native decisions, margins,
+input-quality indicators, and candidate-membership Parquets, with preserved run
+manifests. Evaluation adds confusion matrices, class metrics, calibration
+diagnostics, and prompt-cluster intervals. Human-class scores are not percentages
+of human authorship. The reconstructed candidate test split is **not verified
+held-out membership**, and does not reproduce the upstream commit's claimed test
+metrics. No training, threshold tuning, or calibration fitting is performed.
+
+See [inference/API and validation conventions](docs/classifier-inference.md) and
+the [reference-corpus validation findings](docs/classifier-validation-findings.md).
+SHAP explanations are the next increment.
 
 ## Feature Taxonomy
 

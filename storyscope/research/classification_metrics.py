@@ -55,7 +55,7 @@ def reliability_bins(y_human, human_scores, bins=10):
             "expected_calibration_error": ece, "calibration_fitted": False}
 
 
-def evaluate_scores(y, probabilities, classes, task, prompt_ids, *, bootstrap=None, bins=10):
+def evaluate_scores(y, probabilities, classes, task, prompt_ids, *, bootstrap=None, bins=10, predicted_indices=None):
     """Metrics are descriptive unless independent membership evidence exists.
 
     Confidence intervals cover count/additive metrics only; AUROC and average
@@ -74,7 +74,9 @@ def evaluate_scores(y, probabilities, classes, task, prompt_ids, *, bootstrap=No
     if not len(y):
         return {"status": "empty_cohort", "rows": 0}
     human_index = classes.index("human")
-    predicted = class_indices(probabilities, task)
+    predicted = class_indices(probabilities, task) if predicted_indices is None else np.asarray(predicted_indices)
+    if predicted.shape != y.shape or not np.issubdtype(predicted.dtype,np.integer) or ((predicted<0)|(predicted>=len(classes))).any():
+        raise ArtifactError("Predicted class indices must align and belong to the declared class order")
     k = len(classes)
     flat = y*k+predicted
     confusion = np.bincount(flat, minlength=k*k).reshape(k,k)

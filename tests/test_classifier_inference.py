@@ -50,6 +50,20 @@ class FixedWeightTests(unittest.TestCase):
         np.testing.assert_allclose(prediction.probabilities.sum(axis=1),1,atol=2e-6)
         self.assertTrue(((prediction.probabilities>=0)&(prediction.probabilities<=1)).all())
 
+    def test_native_multiclass_near_tie_is_not_changed_by_softmax_rounding(self):
+        model=self.models["multiclass_full"]
+        encoded=encode_raw_vectors(self.raw.iloc[:1],self.taxonomy,"full")
+        margin=np.zeros((1,6),dtype=np.float32);margin[0,1]=1e-8
+        def native(matrix,output_margin=False,**kwargs):
+            return margin if output_margin else np.array([1],dtype=np.float32)
+        with patch.object(model.booster,"predict",side_effect=native):
+            prediction=model.predict_encoded(encoded)
+        self.assertEqual(prediction.predicted_indices[0],1)
+        self.assertEqual(np.argmax(prediction.probabilities[0]),0)
+        evaluation=evaluate_scores(np.array([1]),prediction.probabilities,MULTICLASS_CLASSES,"multiclass",np.array([0]),
+                                   predicted_indices=prediction.predicted_indices)
+        self.assertEqual(evaluation["metrics"]["accuracy"],1)
+
     def test_binary_tie_rule_matches_upstream_default(self):
         scores=np.array([[.5,.5],[.49,.51],[.51,.49]])
         np.testing.assert_array_equal(class_indices(scores,"binary"),[0,1,0])

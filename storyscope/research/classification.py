@@ -80,7 +80,8 @@ def evaluate_classifier(model, raw, prediction, encoded, partitions, bootstrap=N
     results = []
     for name,mask,evidence in cohorts:
         metrics = evaluate_scores(y[mask], prediction.probabilities[mask], model.classes, model.task,
-                                  raw.prompt_id.to_numpy()[mask], bootstrap=bootstrap)
+                                  raw.prompt_id.to_numpy()[mask], bootstrap=bootstrap,
+                                  predicted_indices=prediction.predicted_indices[mask])
         results.append({"cohort":name, "membership_evidence":evidence, "verified_held_out":False,
                         "interpretation":"descriptive scores; candidate labels do not establish saved-model membership",
                         **metrics})
@@ -259,7 +260,7 @@ def main(argv=None):
                   "baseline":baseline,"artifacts":artifacts,"rows":len(raw),"models":models,
                   "prompt_relationships":relationships,"partition_reconstruction":reconstruction,
                   "classifier_input_policy":"raw values through the unchanged shipped multi_hot encoder; statistical normalization not used",
-                  "decision_policy":{"binary_human_threshold":.5,"binary_tie_class":"AI","multiclass":"argmax in declared upstream class order"},
+                  "decision_policy":{"binary_human_threshold":.5,"binary_tie_class":"AI","multiclass":"native class-logit argmax in declared upstream order; not argmax of rounded softmax scores"},
                   "calibration_fitted":False,"training_performed":False,"verified_held_out_evaluation":False}
         attachments["summary.md"] = render_report(report).encode("utf-8")
     except (ArtifactError,OSError,ValueError,KeyError,xgb.core.XGBoostError) as error:
