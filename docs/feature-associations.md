@@ -213,8 +213,9 @@ Lower-level calls do not create manifests; use the CLI for recorded research.
 No classifier is loaded for statistical calculations, although released-baseline
 identity checks still verify the pinned repository/model files.
 
-The next work is prompt-aware SHAP global-importance uncertainty and sensitivity
-to genre/POV-matched cohorts. Statistical association can guide that inspection;
+The [SHAP global-importance uncertainty tools](shap-importance-stability.md) now
+support prompt resampling and genre/POV reference sensitivity. Statistical
+association can guide that inspection;
 it does not establish that correlated features share classifier importance in a
 particular way. Manuscript ingestion and text-evidence assignment auditing remain
 later phases. The existing held-out provenance limitation remains unresolved.

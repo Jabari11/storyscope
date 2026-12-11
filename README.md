@@ -290,6 +290,21 @@ The [full-corpus findings](docs/feature-association-findings.md) include example
 of overlapping measurements and the distinction between emotional channels and
 dominant emotional mode.
 
+## SHAP Importance Uncertainty and Reference Populations
+
+```bash
+python -m storyscope.research.shap_stability --shap-manifest outputs/research/classifier_shap.manifest.json
+```
+
+This reuses a verified fixed-model SHAP archive to compute prompt-bootstrap
+importance intervals, rank perturbation and top-k stability, conditional genre/
+POV populations, and human-reference genre/POV standardization on explicit common
+support. It preserves contributions and weights. Coverage, sparse cases, exact
+bootstrap multiplicities and matching weights are exported. See
+[methods and CLI usage](docs/shap-importance-stability.md).
+The [recorded stability findings](docs/shap-stability-findings.md) show stable
+feature inclusion, uncertain ordering, and the limits of sparse genre/POV subsets.
+
 ## Feature Taxonomy
 
 The taxonomy covers 304 features across 10 NarraBench dimensions:

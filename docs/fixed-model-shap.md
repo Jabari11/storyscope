@@ -195,9 +195,9 @@ explain these weights without establishing held-out validity. Novels, scenes,
 chapters and AI-assisted fiction remain outside the original reference domain.
 
 Feature [correlation/redundancy within sources](feature-associations.md) is now
-implemented. Next research steps are prompt-aware global-importance uncertainty
-and cohort sensitivity, and comparisons
-between human and genre/POV-matched reference subsets. External-background and
+implemented. [Global-importance uncertainty and cohort sensitivity](shap-importance-stability.md)
+are also available, including overlap-restricted human-reference genre/POV
+standardization. External-background and
 coalition SHAP would be separately named experimental policies. Text-evidence
 assignment auditing and manuscript extraction remain later phases; no paid LLM
 calls, detector integrations, LDA or GUI are introduced here.

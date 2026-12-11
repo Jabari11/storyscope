@@ -233,4 +233,5 @@ pairwise human/source contrasts; aggregate signed columns to taxonomy features;
 and annotate input-review states without treating them as assignment accuracy.
 Global importance names its cohort and aggregation policy.
 [Correlation/redundancy analysis](feature-associations.md) is also implemented;
-global-importance uncertainty and cohort sensitivity remain subsequent work.
+[global-importance uncertainty and cohort sensitivity](shap-importance-stability.md)
+are also implemented using verified recorded SHAP caches.

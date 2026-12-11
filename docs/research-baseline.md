@@ -263,6 +263,7 @@ No automatic environment restoration or source-patch application is implemented.
 | Conditional comparisons | Implemented in Phase 1B | Saved genre/POV/interiority/length cohorts, exclusion counts, sparse-group and overlap checks |
 | Redundancy | Implemented | Typed component associations across all reference rows and within sources, eligibility/status accounting, source-mixture screens, explicit-pair prompt intervals; no automatic input removal; see [methods](feature-associations.md) |
 | Fixed-model explanations | Implemented | Exact fixed-weight path-dependent TreeSHAP, signed taxonomy sums, source-specific global point summaries, pairwise human/source log-odds and input-review annotations; see [methods](fixed-model-shap.md) |
+| Global-importance uncertainty and population sensitivity | Implemented | Verified-cache reuse, shared prompt bootstrap, tie-aware ranks/top-k stability, genre/POV cohorts and overlap-restricted human-reference standardization; see [methods](shap-importance-stability.md) |
 | Embodied-emotion study | Implemented in Phase 1B | Prespecified raw, matched, and context-standardized contrasts; full length adjustment remains unavailable |
 
 For the first study, keep dominant emotional mode (`AGENT_EMO_009`) separate from
