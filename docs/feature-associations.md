@@ -4,6 +4,8 @@ This increment measures relationships between reference features, including
 within-source relationships. It uses strict statistical decoding from Phase 1B
 and preserves the classifier encoder, weights and inputs. It does not remove
 features, refit classifiers, redistribute SHAP credit or judge literary quality.
+See [the reproduced findings](feature-association-findings.md) for the full-corpus
+inventory and the emotional-channel investigation.
 
 ## Commands
 
@@ -188,8 +190,9 @@ Default outputs share `outputs/research/redundancy_inventory` or
 | `.mixture_screens.parquet` | Exploratory source-mixture screens and source coefficients |
 
 The run archive preserves authoritative report/manifest pairs and hashed data
-attachments. Failed operations receive error manifests. The inventory's count
-backend uses one-hot category cross-products, not correlations of category codes.
+attachments. Failed operations receive error manifests; argument-parsing errors
+occur before a run starts. The count backend uses one-hot category cross-products,
+not correlations of category codes.
 Counts use exact binary float32 accumulation below `2^24` selected source rows,
 otherwise float64. All coefficient calculations use float64.
 

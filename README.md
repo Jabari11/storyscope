@@ -286,6 +286,9 @@ eligibility, source-mixture screens, and explicit-pair prompt-cluster intervals
 remain visible. Nominal categories are never treated as ordered measurements;
 the exploratory inventory makes no significance claims or automatic feature
 removals. See [association methods and CLI/API](docs/feature-associations.md).
+The [full-corpus findings](docs/feature-association-findings.md) include examples
+of overlapping measurements and the distinction between emotional channels and
+dominant emotional mode.
 
 ## Feature Taxonomy
 

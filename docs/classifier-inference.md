@@ -231,5 +231,6 @@ The separate [fixed-model SHAP tools](fixed-model-shap.md) now explain these sam
 encoded inputs and weights. They check binary log-odds, all six class logits and
 pairwise human/source contrasts; aggregate signed columns to taxonomy features;
 and annotate input-review states without treating them as assignment accuracy.
-Global importance names its cohort and aggregation policy. Correlation/redundancy
-analysis and global-importance uncertainty remain subsequent research work.
+Global importance names its cohort and aggregation policy.
+[Correlation/redundancy analysis](feature-associations.md) is also implemented;
+global-importance uncertainty and cohort sensitivity remain subsequent work.

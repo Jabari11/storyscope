@@ -194,8 +194,9 @@ see [classifier validation findings](classifier-validation-findings.md). SHAP ca
 explain these weights without establishing held-out validity. Novels, scenes,
 chapters and AI-assisted fiction remain outside the original reference domain.
 
-Next research steps are feature correlation/redundancy within authorship sources,
-prompt-aware global-importance uncertainty and cohort sensitivity, and comparisons
+Feature [correlation/redundancy within sources](feature-associations.md) is now
+implemented. Next research steps are prompt-aware global-importance uncertainty
+and cohort sensitivity, and comparisons
 between human and genre/POV-matched reference subsets. External-background and
 coalition SHAP would be separately named experimental policies. Text-evidence
 assignment auditing and manuscript extraction remain later phases; no paid LLM

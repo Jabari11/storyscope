@@ -141,3 +141,6 @@ Next: analyze correlations/redundancy within sources, then assess global importa
 under prompt resampling and genre/POV-matched cohort choices. Text-evidence auditing
 and manuscript extraction remain later phases, requiring separately recorded
 extraction policies rather than changes to the baseline classifier.
+
+Follow-up: [the full-corpus association layer is now implemented](feature-association-findings.md),
+including within-source relationships and the emotional-channel/mode investigation.
