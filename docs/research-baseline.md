@@ -261,7 +261,7 @@ No automatic environment restoration or source-patch application is implemented.
 | Supplied-model inference and evaluation | Implemented; held-out provenance unresolved | Batch/single parity, native class directions, candidate-only membership reconstruction, descriptive metrics and calibration diagnostics |
 | Statistical summaries | Implemented in Phase 1B | Human/pooled-AI/per-source distributions, effect sizes, prompt-grouped confidence intervals, declared ranking metrics |
 | Conditional comparisons | Implemented in Phase 1B | Saved genre/POV/interiority/length cohorts, exclusion counts, sparse-group and overlap checks |
-| Redundancy | Planned | Type-appropriate feature associations, including within-source results; no automatic model-input removal |
+| Redundancy | Implemented | Typed component associations across all reference rows and within sources, eligibility/status accounting, source-mixture screens, explicit-pair prompt intervals; no automatic input removal; see [methods](feature-associations.md) |
 | Fixed-model explanations | Implemented | Exact fixed-weight path-dependent TreeSHAP, signed taxonomy sums, source-specific global point summaries, pairwise human/source log-odds and input-review annotations; see [methods](fixed-model-shap.md) |
 | Embodied-emotion study | Implemented in Phase 1B | Prespecified raw, matched, and context-standardized contrasts; full length adjustment remains unavailable |
 

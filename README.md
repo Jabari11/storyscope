@@ -273,6 +273,20 @@ The [validation and initial findings](docs/fixed-model-shap-findings.md) record
 the reproduced sample analysis and explain how local contributions differ from
 the full prediction.
 
+## Feature Correlations and Redundancy Screens
+
+```bash
+python -m storyscope.research.redundancy inventory
+python -m storyscope.research.redundancy pair --features AGENT_EMO_009 PER_POV_001
+```
+
+These commands compare typed feature relationships across the full reference
+corpus and within each authorship source. Multi-select options, pairwise
+eligibility, source-mixture screens, and explicit-pair prompt-cluster intervals
+remain visible. Nominal categories are never treated as ordered measurements;
+the exploratory inventory makes no significance claims or automatic feature
+removals. See [association methods and CLI/API](docs/feature-associations.md).
+
 ## Feature Taxonomy
 
 The taxonomy covers 304 features across 10 NarraBench dimensions:
