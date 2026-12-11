@@ -86,7 +86,9 @@ Binary training labels are **0 = AI, 1 = human**. The human-class score is the
 binary model's logistic output (`XGBClassifier.predict_proba(... )[:, 1]`). The
 raw margin is in human-class log-odds. These are model outputs, not percentages
 of human or AI authorship. Training class weights also matter when considering
-probability calibration; calibration has not yet been evaluated here.
+probability calibration. Descriptive calibration diagnostics are implemented on
+reference rows with unknown membership; unseen-manuscript calibration remains
+unestablished.
 
 Six-way labels follow alphabetical source order: **claude=0, deepseek=1,
 gemini=2, gpt=3, human=4, kimi=5**. A native Booster with `multi:softmax` returns
@@ -107,9 +109,10 @@ Keep these measurements separate:
 The audit's `valid` status means an exact allowed answer, not a correct literary
 interpretation. Its canonical values are diagnostic annotations alongside the raw
 data, not an automatic replacement for baseline classifier inputs. Formatting
-matches and substantive heuristic matches currently share a status; finer matching
-provenance and statistical inclusion policies are planned before inference about
-feature distributions.
+matches and substantive heuristic matches share the legacy audit status. The
+separate Phase 1B statistical decoder now distinguishes deterministic formatting/
+numeric normalization from rejected ambiguous guesses, with explicit inclusion
+policies. It never silently replaces classifier inputs.
 
 ## Paper/repository discrepancy ledger
 
@@ -158,8 +161,9 @@ The published original partitions are listed on
 [Hugging Face](https://huggingface.co/datasets/jjrussell10/storyscope/tree/main):
 7,383 training, 1,405 validation, 1,384 test, and 100 discovery/development prompts.
 Original partition labels and the later released models' membership are different
-questions. Joining these files is planned; their availability does not prove
-that a released model left their test rows unseen.
+questions. The [published metadata importer](phase1-reproduction.md) now joins all
+four original splits. Their availability does not prove that a released model
+left their test rows unseen; the enriched rows retain unknown model membership.
 
 Review observations on the pinned local feature table:
 
@@ -171,8 +175,8 @@ Review observations on the pinned local feature table:
   This is not a frozen membership contract or a verified performance result.
 - The original SHAP bootstrap uses membership filtering after sampling groups with
   replacement, discarding repeated draws. It also fits new models rather than
-  explaining the fixed supplied weights. Preserve this code; implement a separate
-  research explanation/resampling path later.
+  explaining the fixed supplied weights. This code is preserved; the separate
+  fixed-model research SHAP and prompt-bootstrap tools now provide that path.
 
 Future cohort and uncertainty calculations should use prompt IDs explicitly.
 Variants share a premise and cannot be treated as independent observations for
@@ -182,9 +186,14 @@ to a named research policy, not a silent rewrite of baseline results.
 
 Only the 100-prompt development story file is bundled locally. It includes human
 author/anthology/word-count metadata and AI text, with no original human story text.
-Full length adjustment requires source-specific measurements: original human word
-counts for human rows and counts of the corresponding generated story for AI rows.
-The original human story's length is not the length of its AI variants.
+The closeout additionally retrieves four checksum-pinned published splits under
+research outputs, joining metadata and source-specific lengths to all 61,575
+reference rows. Human reference author labels are covered; 164 AI rows have unknown
+prompt-origin author labels. Human published word counts and AI whitespace-token
+counts retain distinct conventions. This closes the local length-coverage gap,
+but does not retroactively length-adjust earlier studies. The original human
+story's length is not the length of its AI variants. See the
+[current readiness/gap register](phase1-readiness.md).
 
 There are no independent editorial-quality labels, hybrid-authorship labels, or
 external detector scores in these artifacts. Novels, chapters, scenes, and
@@ -219,7 +228,9 @@ Each CLI run, including a failed artifact audit, records:
 
 Credentials and arbitrary environment variables are not inventoried. Installed
 versions are an environment record, not a portable dependency lock or a recovery
-of the original model-training environment.
+of the original model-training environment. A separate Windows/CPython 3.13.7
+research pin file and clean-install recipe are now documented in
+[Phase 1 reproduction](phase1-reproduction.md).
 
 With default output settings, the layout is:
 
@@ -257,14 +268,14 @@ No automatic environment restoration or source-patch application is implemented.
 |---|---|---|
 | Artifact audit | Implemented | Taxonomy/corpus/schema census, raw/canonical answer preservation, fixture tests |
 | Baseline specification and manifests | Implemented | Pinned release identity, isolated custom mode, preserved successful/failed run records |
-| Reference querying/decoding and metadata | Implemented with partial metadata | Typed values, explicit normalization policies, source-specific development lengths, all-four-model loading; full metadata remains planned |
+| Reference querying/decoding and metadata | Implemented; published metadata imported | Typed values, explicit normalization, full reference length coverage and published splits/author labels; missing AI prompt-origin author labels remain explicit |
 | Supplied-model inference and evaluation | Implemented; held-out provenance unresolved | Batch/single parity, native class directions, candidate-only membership reconstruction, descriptive metrics and calibration diagnostics |
 | Statistical summaries | Implemented in Phase 1B | Human/pooled-AI/per-source distributions, effect sizes, prompt-grouped confidence intervals, declared ranking metrics |
 | Conditional comparisons | Implemented in Phase 1B | Saved genre/POV/interiority/length cohorts, exclusion counts, sparse-group and overlap checks |
 | Redundancy | Implemented | Typed component associations across all reference rows and within sources, eligibility/status accounting, source-mixture screens, explicit-pair prompt intervals; no automatic input removal; see [methods](feature-associations.md) |
 | Fixed-model explanations | Implemented | Exact fixed-weight path-dependent TreeSHAP, signed taxonomy sums, source-specific global point summaries, pairwise human/source log-odds and input-review annotations; see [methods](fixed-model-shap.md) |
 | Global-importance uncertainty and population sensitivity | Implemented | Verified-cache reuse, shared prompt bootstrap, tie-aware ranks/top-k stability, genre/POV cohorts and overlap-restricted human-reference standardization; see [methods](shap-importance-stability.md) |
-| Embodied-emotion study | Implemented in Phase 1B | Prespecified raw, matched, and context-standardized contrasts; full length adjustment remains unavailable |
+| Embodied-emotion study | Implemented in Phase 1B; length follow-up pending | Prespecified raw, matched, context-standardized contrasts; full lengths are now available but the original study remains unadjusted for length |
 
 For the first study, keep dominant emotional mode (`AGENT_EMO_009`) separate from
 the co-occurring channels in `AGENT_EMO_002` and `AGENT_EMO_012`, and explicit

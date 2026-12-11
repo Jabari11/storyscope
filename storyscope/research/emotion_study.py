@@ -74,7 +74,7 @@ def investigate_emotion(corpus, bootstrap, *, min_cell=20, fdr="by", progress=No
                 "Assignments are LLM-derived, not independently verified literary annotations.",
                 "Common-support standardization changes the target population and excludes sparse contexts.",
                 "Matched conditional both-story filters condition on both stories; human-anchor sensitivity answers a different question.",
-                "Only development metadata supplies reliable source-specific lengths locally; main results are not length-adjusted.",
+                "These results are not length-adjusted; supplied source-specific length coverage is reported separately.",
                 "Pointwise percentile intervals are not simultaneous; significance flags use report-wide BY correction in named families.",
                 "Prompt clustering does not account for repeated human authors; full author metadata is not yet joined.",
                 "No conclusions about editorial quality, POV discipline, causal effects, or hybrid-authorship detection follow.",

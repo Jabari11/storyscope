@@ -85,7 +85,8 @@ def environment_snapshot() -> dict:
 def source_snapshot(root: Path) -> dict[str, bytes]:
     """Capture research sources and their local encoder/package dependencies."""
     root = Path(root).resolve()
-    paths = {root / "storyscope/__init__.py", root / "requirements.txt"}
+    paths = {root / "storyscope/__init__.py", root / "requirements.txt",
+             root / "requirements-research-windows-py313.txt"}
     for folder in (root / "storyscope/research", root / "storyscope/utils"):
         paths.update(folder.rglob("*.py"))
         paths.update(folder.rglob("*.json"))

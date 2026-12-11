@@ -7,6 +7,17 @@ University of Maryland, Google DeepMind
 
 Paper: [StoryScope: Investigating idiosyncrasies in AI fiction](https://arxiv.org/abs/2604.03136)
 
+## Research Fork Status
+
+The local research tools preserve the original StoryScope implementation and
+analyze fixed-model behavior, reference populations and explanation uncertainty.
+See the [Phase 1 closeout and current gap register](docs/phase1-readiness.md),
+[clean reproduction and archive verification](docs/phase1-reproduction.md), and
+[next manuscript/evidence slices](docs/manuscript-research-plan.md).
+Full source-specific reference lengths and available author metadata are now
+imported separately; held-out model membership and textual assignment accuracy
+remain unresolved. No paid LLM extraction is needed for Phase 1.
+
 
 ## Overview
 

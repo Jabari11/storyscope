@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "repository": "jjrussell10/storyscope",
+  "revision": "befcb672d8b2c8d42a952fa6e40aa723290ff4ea",
+  "evidence_url": "https://huggingface.co/api/datasets/jjrussell10/storyscope/tree/befcb672d8b2c8d42a952fa6e40aa723290ff4ea?recursive=false&expand=false",
+  "reference_features_sha256": "ad633a08deb0406d97b92aa4905f29a63bf925d3daceecce6c1b04c47ae2f293",
+  "files": {
+    "stories_dev.parquet": {"split": "dev", "size_bytes": 7780258, "sha256": "cfe0002a261cff4f6215353257bb06e18dbf98917d973888a0156b862cfc77a0"},
+    "stories_train.parquet": {"split": "train", "size_bytes": 577918326, "sha256": "b58eeab6d65a981baf847ffa94e92500b434010766c1d8279abdf249388b7153"},
+    "stories_val.parquet": {"split": "val", "size_bytes": 113552243, "sha256": "95ddac0cca1a0a81bce230d7a89b71037b90a98440caa0875b68cee57f7b0098"},
+    "stories_test.parquet": {"split": "test", "size_bytes": 110879490, "sha256": "8c87b32bb01cb5ea2da10461bf3d1832591242abce1e643191205f9353e649be"}
+  },
+  "human_text_included": false,
+  "model_membership": "unknown; original paper split labels do not establish membership of retrained released weights"
+}
