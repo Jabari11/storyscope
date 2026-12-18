@@ -1,0 +1,11 @@
+{
+  "id": "experimental-gemini3flash-direct-free-v1",
+  "provider": "gemini_api",
+  "model": "gemini-3-flash-preview",
+  "auth_mode": "free_tier",
+  "prompt_policy": "upstream-ten-dimensions-v1",
+  "max_output_tokens": 8192,
+  "reasoning": "low",
+  "input_usd_per_million": 0.5,
+  "output_usd_per_million": 3.0
+}

@@ -18,6 +18,12 @@ Full source-specific reference lengths and available author metadata are now
 imported separately; held-out model membership and textual assignment accuracy
 remain unresolved. No paid LLM extraction is needed for Phase 1.
 
+The [offline manuscript/evidence workflow](docs/phase2-offline.md) now supports
+versioned text units, separate raw/normalized/encoded assignments, exact evidence
+anchors and mock/manual extraction runs. The [live extraction pilot proposal](docs/phase2-extraction-pilot.md)
+prioritizes existing subscriptions and Gemini free-tier usage. Live execution
+remains disabled pending configuration, budget and text-sharing approval.
+
 
 ## Overview
 

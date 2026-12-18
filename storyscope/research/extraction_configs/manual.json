@@ -1,0 +1,8 @@
+{
+  "id": "manual-recording-v1",
+  "provider": "manual",
+  "model": "operator-recorded",
+  "auth_mode": "offline",
+  "prompt_policy": "upstream-ten-dimensions-v1",
+  "max_output_tokens": 8192
+}

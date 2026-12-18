@@ -11,6 +11,11 @@ specified runs; their old "next step" paragraphs do not supersede this document.
 See [reproduction and archive verification](phase1-reproduction.md) and the
 [next-phase implementation slices](manuscript-research-plan.md).
 
+Phase 1 closeout was approved and committed by the owner as `b3e545e`.
+[Offline Phase 2](phase2-offline.md) is now implemented; the
+[live pilot](phase2-extraction-pilot.md) awaits configuration/budget/sharing review.
+Remaining upstream provenance and length/author-adjusted analyses do not block it.
+
 ## Implemented foundation
 
 | Capability | State and evidence |

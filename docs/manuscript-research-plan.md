@@ -1,5 +1,11 @@
 # Next-phase plan: manuscript evidence and assignment validity
 
+Implementation update (2026-12-11): the [offline M1–M3 workflow](phase2-offline.md)
+is implemented. The [current staged pilot proposal](phase2-extraction-pilot.md)
+supersedes the illustrative M4 request counts below and adds subscription CLI
+providers, repeated public-reference extraction, manual review and granularity
+controls. Live launchers remain disabled. The owner handles commits/tags/pushes.
+
 The [Phase 1 closeout](phase1-readiness.md) establishes the fixed-model reference
 tools and records remaining gaps. Next is a small offline manuscript workflow,
 followed by a controlled extraction/audit pilot. This document specifies those

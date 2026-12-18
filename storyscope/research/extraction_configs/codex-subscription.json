@@ -1,0 +1,9 @@
+{
+  "id": "experimental-codex-subscription-v1",
+  "provider": "codex_cli",
+  "model": "gpt-6.2-sol",
+  "auth_mode": "chatgpt_subscription",
+  "prompt_policy": "upstream-ten-dimensions-v1",
+  "max_output_tokens": 8192,
+  "reasoning": "low"
+}
