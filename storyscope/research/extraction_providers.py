@@ -14,6 +14,18 @@ from storyscope.research.artifacts import ArtifactError
 PROVIDERS = {'mock', 'manual', 'gemini_api', 'codex_cli', 'claude_cli'}
 
 
+def expected_codex_notice(item):
+    """Pinned CLI emits these startup notices using its `error` item type.
+
+    Neither is a tool operation or a failed model turn. Unknown errors continue
+    to fail closed; callers must still require turn.completed and a final answer.
+    """
+    if item.get('type')!='error':return False
+    message=item.get('message','')
+    return (message.startswith('Under-development features enabled: skip_host_skill_discovery. Under-development features are incomplete') or
+            message=='Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`.')
+
+
 def subscription_environment(provider, environment):
     """Validate a future child environment without copying secret values to logs.
 
@@ -136,6 +148,13 @@ def prepare_transport(config, schema):
                                         'Reject any tool execution event; flag run contaminated',
                                         'Resolve native executable or node launcher; never pass prose through a .cmd shell'],
                     unsupported_controls=['hard output-token cap is not exposed by codex exec; subscription quota may vary'])
+        if config['id']=='experimental-codex-plus-low-v2':
+            from pathlib import Path
+            from storyscope.research.codex_pilot import command,NEUTRAL_INSTRUCTIONS
+            base['argv_template']=command('codex.exe',config,Path('<isolated-request-directory>'))
+            base['files']={'response.schema.json':schema,'instructions.txt':NEUTRAL_INSTRUCTIONS}
+            base['preflight_required'] += ['Verify Plus, ordinary included usage, no paid credits and allowance reserve before every invocation',
+                                          'Enforce the recorded global pilot invocation and observed-usage budgets']
     elif provider == 'claude_cli':
         argv = ['claude','-p','--safe-mode','--restricted','--tools','', '--disallowedTools','mcp__*',
                 '--strict-mcp-config','--mcp-config','{"mcpServers":{}}','--setting-sources','',
@@ -179,14 +198,17 @@ def parse_recording(provider, raw):
         completed = [e for e in events if e.get('type') == 'turn.completed']
         if len(completed) != 1 or any(e.get('type') in {'error','turn.failed'} for e in events):
             raise ArtifactError('Incomplete/failed Codex recording')
+        if any(e.get('item',{}).get('type')=='error' and not expected_codex_notice(e['item']) for e in events):
+            raise ArtifactError('Codex reported an error item; response was not accepted')
         for e in events:
             item = e.get('item',{})
-            if item and item.get('type') not in {'agent_message','reasoning'}:
+            if item and item.get('type') not in {'agent_message','reasoning'} and not expected_codex_notice(item):
                 raise ArtifactError('Tool/context contamination in Codex recording')
         messages = [e['item']['text'] for e in events if e.get('type') == 'item.completed' and e.get('item',{}).get('type') == 'agent_message']
         if not messages:
             raise ArtifactError('No final Codex message')
         return Response(messages[-1],raw,{'token_usage_observed':completed[0].get('usage'),
+                                         'expected_startup_notices':sum(expected_codex_notice(e.get('item',{})) for e in events),
                                          'auth_mode_observed':'unknown_recording','billing_mode_observed':'unknown_recording'})
     if provider == 'claude_cli':
         obj = json.loads(text)

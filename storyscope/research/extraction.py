@@ -57,6 +57,9 @@ def plan_extraction(document, unit_id, config, taxonomy_path=ArtifactPaths().tax
     for name in ('manuscript','statistical_normalization','normalization','artifacts'):
         sources[name]=fingerprint(Path(importlib.import_module('storyscope.research.'+name).__file__))
     sources['original_encoder']=fingerprint(Path(importlib.import_module('storyscope.utils.feature_encoder').__file__))
+    if config['provider']=='codex_cli':
+        for name in ('codex_pilot','codex_subscription'):
+            sources[name]=fingerprint(Path(__file__).with_name(name+'.py'))
     plan = dict(schema_version=1, binding=binding, configuration=config, sources=sources,
         character_limit=LIMIT, original_characters=len(text), transmitted_story_characters=min(len(text),LIMIT),
         truncated=len(text)>LIMIT, discarded_characters=max(0,len(text)-LIMIT),
@@ -266,6 +269,24 @@ def collect_vector(plan, ledger_path, store):
     return vector
 
 
+def cache_recorded_response(plan,request,repeat,store,raw,metadata=None):
+    """Validate/preserve a recorded response without invoking any provider."""
+    verify_plan(plan)
+    taxonomy=load_taxonomy(Path(plan['sources']['taxonomy']['path']))
+    response=parse_recording(plan['configuration']['provider'],raw)
+    assignments,diagnostics=parse_assignments(response.text,request,taxonomy)
+    original=importlib.import_module('storyscope.5_feature_application.apply_features')
+    normalized=original.normalize_features(assignments,original.Taxonomy.from_json(plan['sources']['taxonomy']['path']))
+    key=_cache_identity(plan,request,repeat);folder=Path(store)/'cache'/key
+    artifacts={'response.raw':raw,'response.metadata.json':canonical({**response.metadata,**(metadata or {})}),
+               'assignments.parsed.json':canonical(assignments),'values.baseline_normalized.json':canonical(normalized),
+               'annotations.statistical.json':canonical(diagnostics)}
+    for name,data in artifacts.items():immutable(folder/name,data)
+    immutable(folder/'result.json',canonical(dict(schema_version=1,cache_key=key,fixture=False,
+              assignment_validity='unreviewed',attachments={name:sha(data) for name,data in artifacts.items()})))
+    return key
+
+
 def attach_completed_run(document, unit_id, plan, ledger_path, extraction_store, manuscript_store):
     from storyscope.research.manuscript import attach_vector
     binding,_=load_unit(document,unit_id)
@@ -283,7 +304,7 @@ def attach_completed_run(document, unit_id, plan, ledger_path, extraction_store,
     configuration=dict(extraction=plan['configuration'],plan_id=plan['plan_id'],independent_repeat=ledger['repeat'],
                        ledger=fingerprint(ledger_path),provider_observations=metadata)
     return attach_vector(document,unit_id,assignments,manuscript_store,
-                         origin='fixture' if plan['configuration']['provider']=='mock' else 'manual_recording',
+                         origin=({'mock':'fixture','manual':'manual_recording'}.get(plan['configuration']['provider'],'provider_extraction')),
                          configuration=configuration,source_text_sha256=binding['text_sha256'],
                          taxonomy_path=Path(plan['sources']['taxonomy']['path']),extraction_responses=responses)
 

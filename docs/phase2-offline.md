@@ -1,5 +1,10 @@
 # Offline manuscript ingestion and evidence records
 
+Update, 2026-12-19: [Codex Plus extraction](codex-plus-pilot.md) now has a separate,
+bounded live runner and a preserved partial result. The generic extraction
+command remains mock/manual-only, and Gemini/Claude launchers remain disabled.
+The original offline validation below is a historical record.
+
 Phase 1 was committed by the owner as `b3e545e` ("commit phase 1"). The owner
 handles subsequent commits, tags and pushes. The original extractor, providers,
 taxonomy, classifier weights and encoder remain unchanged.

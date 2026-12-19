@@ -22,7 +22,10 @@ The [offline manuscript/evidence workflow](docs/phase2-offline.md) now supports
 versioned text units, separate raw/normalized/encoded assignments, exact evidence
 anchors and mock/manual extraction runs. The [live extraction pilot proposal](docs/phase2-extraction-pilot.md)
 prioritizes existing subscriptions and Gemini free-tier usage. Live execution
-remains disabled pending configuration, budget and text-sharing approval.
+remains disabled for Gemini/Claude pending configuration, budget and text-sharing approval.
+The [bounded Codex Plus pilot](docs/codex-plus-pilot.md) now supports subscription
+preflight, isolated extraction and quota-aware continuation. Its first partial
+result is preserved; further calls paused at the included-allowance reserve.
 
 The [Anagram detector detour](docs/anagram-local-detector.md) provides an isolated
 local CPU detector and a DOCX/text-to-HTML report wrapper for an additional,

@@ -1,5 +1,11 @@
 # Proposed extraction validation pilot — approval pending
 
+Update, 2026-12-19: the user approved proceeding with the initial public-reference
+Codex pilot within Plus included usage. See the [concrete protocol and partial
+result](codex-plus-pilot.md). One dimension completed; the quota reserve paused
+further calls. Other providers, private text and expanded sample stages remain
+unapproved. The proposal below records the original broader design.
+
 As of 2026-12-11, this is a proposed protocol, not authorization to transmit
 texts. No live extraction has occurred. The immediate question is whether new
 prose yields reliable comparable assignments and explanations, not whether a
