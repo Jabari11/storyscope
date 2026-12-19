@@ -24,8 +24,12 @@ anchors and mock/manual extraction runs. The [live extraction pilot proposal](do
 prioritizes existing subscriptions and Gemini free-tier usage. Live execution
 remains disabled for Gemini/Claude pending configuration, budget and text-sharing approval.
 The [bounded Codex Plus pilot](docs/codex-plus-pilot.md) now supports subscription
-preflight, isolated extraction and quota-aware continuation. Its first partial
-result is preserved; further calls paused at the included-allowance reserve.
+preflight, isolated extraction and quota-aware continuation. Three independent
+304-feature extractions of one public story are complete, with verified
+classifier/SHAP comparisons. Repeat agreement was 88.7–91.9% on eligible features;
+agreement with released assignments was 65.5–67.7%, not an accuracy estimate.
+No API-key billing or paid-credit fallback was used. A separate offline quality
+audit prepares assignment-blinded evidence-review tasks; human review is pending.
 
 The [Anagram detector detour](docs/anagram-local-detector.md) provides an isolated
 local CPU detector and a DOCX/text-to-HTML report wrapper for an additional,

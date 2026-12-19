@@ -11,13 +11,81 @@ selecting only detector mistakes, to investigate false positives without that
 selection bias. AI-assisted manuscripts need their own process history and
 manual feature review. The public download does not contain original human prose.
 
-## Current concrete protocol
+## Completed three-repeat pilot
+
+All **30 dimensions / three complete 304-feature vectors** finished on December
+19, 2026 at approximately **1:18 PM America/New_York**. There were 31 native CLI
+invocations including the two preserved earlier attempts. The worker reached an
+enforced quota pause after 22 successful dimensions, waited for the service's
+reported 1:14:16 PM reset, checked eligibility again and completed the remaining
+eight. It did not use the rumored 7 PM reset, buy credits or switch billing.
+
+| Repeat | Eligible agreement with released assignments | Full human-class score | Narrative human-class score |
+|---|---:|---:|---:|
+| 1 | 193 / 285 (67.7%) | 6.21133e-7 | 7.05995e-6 |
+| 2 | 188 / 284 (66.2%) | 9.25982e-7 | 1.89879e-7 |
+| 3 | 188 / 287 (65.5%) | 2.75364e-5 | 5.84675e-5 |
+
+Eligible agreement **between the independent repeats** was 91.9%, 89.1% and
+88.7%. This is substantially higher than agreement with the released vector.
+Neither is an assignment-accuracy estimate. Unknown original extraction settings,
+provider differences, prompt ambiguities and literary interpretation remain
+possible contributors; one story cannot distinguish their population effects.
+
+All scores favored the AI class for this known-generated story. Yet repeat
+margin ranges were **3.7917 Full** and **5.7299 Narrative** human-class log-odds,
+and pairwise SHAP L1 differences reached **19.0507 Full** and **17.0639 Narrative**.
+Near-zero scores can conceal explanation variation. All exact SHAP additivity
+checks passed. SHAP reflects model behavior and interactions, not a causal or
+independent literary effect of a feature.
+
+The final [study summary](../outputs/research/codex-plus-pilot-study.md),
+[JSON results](../outputs/research/codex-plus-pilot-study.json) and
+[verification](../outputs/research/codex-plus-pilot-study-verification.json)
+preserve all comparisons and the completed worker receipt. The final study
+archive is `20261219T181823723068Z-458178c6096e`; its archive and bound inputs
+passed verification. Original implementation, taxonomy, classifiers and
+reference vectors remain unchanged.
+
+Each run had **13–17 raw answers unrecognized by strict decoding** and 3–4
+`n/a` answers. Many raw exceptions were short labels accepted heuristically by
+the shipped normalizer. Those mappings are retained, separately from strict
+status counts. The offline closeout tool inspects every raw/normalized answer
+and the actual encoded arrays, distinguishes recurring reference differences
+from repeat instability, and prepares a separate review packet containing prose
+and taxonomy guidance without model assignments or scores:
+
+```powershell
+.\outputs\research\environments\phase1-py313\Scripts\python.exe tools/audit_codex_study.py outputs/research/codex-plus-pilot-study.json --output outputs/research/codex-plus-pilot-quality.json
+```
+
+See [quality audit](../outputs/research/codex-plus-pilot-quality.md) and
+[unreviewed task packet](../outputs/research/codex-plus-pilot-quality.review-tasks.json).
+This packet is assignment-blinded, not a guarantee that the reviewer is unaware
+of the story's origin. It includes influential discrepancies, agreement controls
+and raw response issues. These are diagnostic tasks, not a representative sample
+for estimating accuracy. No human review or private-manuscript extraction has
+been performed. Further live samples/providers remain a separate pilot decision.
+
+Across all three repeats, **170 features consistently matched the released
+assignment, 69 consistently differed, 43 varied between repeats, and 22 were not
+jointly eligible for strict comparison**. The 69 recurring differences deserve
+particular attention: consistency alone does not establish validity. One raw
+`no` answer for `SOC_REL_012` remained unrecognized after baseline normalization
+in repeat 1 and became a missing classifier input. The other two repeats had
+no missing encoded features. No replacement value was supplied.
+
+The quality audit prepared **20 unreviewed tasks**, including influential
+discrepancies, five agreement controls and five raw-response issues. It adds one
+passing consensus/eligibility test to the 29 passing provider/workflow tests.
+
+## Initial concrete protocol (preserved)
 
 The user asked to proceed within the included Plus allowance on 2026-12-19.
 The recorded protocol for this initial pilot lives in
 `outputs/research/codex-plus-pilot-20261219/protocol.json`.
 
-The current continuation is `outputs/research/codex-plus-pilot-20261219-r3`.
+The initial recovery continuation is `outputs/research/codex-plus-pilot-20261219-r3`.
 The initial and `-r2` directories preserve startup/parser failures and a completed
 response that was recovered offline. The continuation carries their two CLI
 invocations and the original allowance baseline forward, leaving at most 28 new
@@ -45,6 +113,94 @@ The bounded Codex runner uses the same provider-independent prompt planner,
 response validation, normalization/cache artifacts and vector/inference tools.
 Preserving the prompts does not establish equivalence to the historical Gemini
 extraction settings or identify exactly how the released assignments were made.
+
+## December 19 included-usage continuation
+
+The user explicitly removed the voluntary five-hour/weekly allowance reserves
+and authorized waiting through service-enforced limits for today. The separate
+controller `storyscope.research.codex_continue` records this amendment in
+`outputs/research/codex-plus-pilot-20261219-continued/policy.json`. It does not
+change the pinned original extraction implementation, prompt plan, native CLI
+configuration, existing recordings or cache identities.
+
+- Goal: 30 successful dimension extractions, forming three independent complete
+  vectors for the same public story. The recovered first dimension is reused.
+- Maximum: 40 total native CLI invocations, including the two earlier attempts.
+  This allows limited service-confirmed quota denials without unbounded retries.
+- Voluntary allowance reserve and observed ten-point usage-drop cap: removed
+  for this continuation only. The earlier policy remains recorded unchanged.
+- Automatic waiting requires an actual service-reported exhausted-window reset
+  and a fresh eligible account check. A rumored reset time is never used.
+- Authorization expires at midnight America/New_York after December 19. A
+  reset outside that interval does not authorize another day's extraction.
+- Plus included usage only; $0 API budget, no paid-credit fallback, no credit
+  purchases/reset consumption, no provider/model substitution. Unknown account
+  states, unknown failures and unchecked work stop for review.
+- Create a `STOP` file inside the continuation directory to pause between
+  requests or interrupt a quota wait. A request already in progress may finish.
+
+The source of this controller is hashed separately in the amendment. Finish
+controller changes before preparation; do not modify pinned sources mid-run.
+
+```powershell
+.\outputs\research\environments\phase1-py313\Scripts\python.exe -m storyscope.research.codex_continue amend outputs/research/codex-plus-pilot-20261219-r3 --output-dir outputs/research/codex-plus-pilot-20261219-continued
+.\outputs\research\environments\phase1-py313\Scripts\python.exe -m storyscope.research.codex_continue run outputs/research/codex-plus-pilot-20261219-continued --execute --jobs 40 --wait-for-quota
+```
+
+Prepare only once. Reusing the run command resumes the saved schedule and
+invocation count; successful responses are never regenerated. Only a recorded
+quota denial with no completed model turn may be retried automatically after
+the provider actually permits included usage again. Other failures require
+inspection, even if a quota limit also appears.
+
+The provider-free evaluator freezes the current ledger, validates cached
+responses, and compares assignments against the released vector. It scores
+only complete ten-dimension vectors using the unchanged binary Full and
+Narrative classifiers and exact TreeSHAP. Complete repeats are compared with
+each other for eligible agreement, category transitions, ordered differences,
+multi-select additions/removals, class-score changes and per-feature SHAP
+changes. It never selects the most human-associated repeat.
+
+```powershell
+.\outputs\research\environments\phase1-py313\Scripts\python.exe -m storyscope.research.codex_study outputs/research/codex-plus-pilot-20261219-continued --output outputs/research/codex-plus-pilot-study.json
+.\outputs\research\environments\phase1-py313\Scripts\python.exe -m storyscope.research.verify_run outputs/research/codex-plus-pilot-study.manifest.json --check-inputs --output outputs/research/codex-plus-pilot-study-verification.json
+```
+
+The JSON, Markdown summary and manifest archive preserve status counts,
+eligibility denominators, raw/normalized/encoded layers, fixed-model hashes,
+SHAP additivity checks, source snapshots and environment information. A partial
+study cannot produce a full classifier score. Re-running the evaluator while
+extraction continues creates a new immutable archive rather than rewriting the
+earlier snapshot. Agreement is not accuracy, SHAP values are human-class
+log-odds, and class scores are not authorship percentages. One text and three
+repeats provide descriptive results, not population confidence intervals.
+
+For a long quota wait, `tools/run_codex_pilot_day.py CONTINUATION --output REPORT
+--execute` runs the same approved continuation and then performs the offline
+evaluation and archive verification automatically. It does not prepare a new
+protocol or extend the day's authorization. The completed hidden desktop worker
+records its process ID and terminal status in `CONTINUATION/worker.json`; its
+stdout/stderr are `outputs/research/codex-plus-pilot-worker.{stdout,stderr}.log`.
+Keep Windows awake and network-connected for the worker to continue. Unknown
+failures still stop for review. An operator pause or expired authorization is
+reported as paused, never as a completed experiment.
+
+The initial complete run found **193/285 eligible agreements (67.7%)** across
+304 assignments. Its human-class scores were approximately **6.21133e-7 Full**
+and **7.05995e-6 Narrative**. Relative to the released vector, the Narrative
+margin changed only +0.0528 human log-odds, while summed absolute feature SHAP
+changes reached 30.5482. Similar scores therefore need not imply similar
+explanations. These were preliminary one-run results; all three completed
+repeats and final scope/status are recorded in the
+[study report](../outputs/research/codex-plus-pilot-study.md), with full
+[machine-readable results](../outputs/research/codex-plus-pilot-study.json).
+
+The new continuation/evaluation tests cover removal of the voluntary reserve,
+hard invocation limits, stopping on unknown failures, real-reset resumption,
+day expiry, completed-turn protection against retry, incomplete-vector exclusion,
+fixed-model/SHAP output and archive verification. They make no live model calls.
+The combined subscription, budget-resumption, continuation, evaluation and
+background-wrapper checks passed **29 tests** on December 19.
 
 ## Account and allowance preflight
 
