@@ -24,6 +24,10 @@ anchors and mock/manual extraction runs. The [live extraction pilot proposal](do
 prioritizes existing subscriptions and Gemini free-tier usage. Live execution
 remains disabled pending configuration, budget and text-sharing approval.
 
+The [Anagram detector detour](docs/anagram-local-detector.md) provides an isolated
+local CPU detector and a DOCX/text-to-HTML report wrapper for an additional,
+separately recorded detector measurement.
+
 
 ## Overview
 
